@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HelloMaui.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="18">
+
+            <Image
+                Source="dotnet_bot.png"
+                HeightRequest="140"
+                Aspect="AspectFit"
+                SemanticProperties.Description="dotnet bot greeting" />
+
+            <Label
+                Text="Hello MAUI"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <Label
+                Text="A clean, ready-to-extend showcase targeting iOS and Android."
+                Style="{StaticResource Body}"
+                TextColor="{StaticResource Gray600}" />
+
+            <Border StrokeThickness="1" Stroke="{DynamicResource Primary}"
+                    StrokeShape="RoundRectangle 12" Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Quick device snapshot" Style="{StaticResource SubHeadline}" />
+                    <Grid ColumnDefinitions="*,2*" RowDefinitions="Auto,Auto,Auto,Auto" ColumnSpacing="10" RowSpacing="6">
+                        <Label Text="Platform" TextColor="{StaticResource Gray600}" />
+                        <Label x:Name="PlatformLabel" Grid.Column="1" />
+
+                        <Label Text="Version" Grid.Row="1" TextColor="{StaticResource Gray600}" />
+                        <Label x:Name="VersionLabel" Grid.Row="1" Grid.Column="1" />
+
+                        <Label Text="Idiom" Grid.Row="2" TextColor="{StaticResource Gray600}" />
+                        <Label x:Name="IdiomLabel" Grid.Row="2" Grid.Column="1" />
+
+                        <Label Text="Last updated" Grid.Row="3" TextColor="{StaticResource Gray600}" />
+                        <Label x:Name="LastUpdatedLabel" Grid.Row="3" Grid.Column="1" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="1" Stroke="{DynamicResource Primary}"
+                    StrokeShape="RoundRectangle 12" Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Showcase actions" Style="{StaticResource SubHeadline}" />
+                    <Button Text="Show welcome" Clicked="OnShowWelcome" />
+                    <Button Text="Simulate refresh" Clicked="OnRefresh" />
+                    <Button x:Name="CounterBtn"
+                            Text="Tap counter"
+                            SemanticProperties.Hint="Counts taps for a quick interaction sample"
+                            Clicked="OnCounterClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="1" Stroke="{DynamicResource Primary}"
+                    StrokeShape="RoundRectangle 12" Padding="14">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Navigation" Style="{StaticResource SubHeadline}" />
+                    <Button Text="Go to Actions playground" Clicked="OnOpenActions" />
+                    <Button Text="Go to Login mock" Clicked="OnOpenLogin" />
+                    <Button Text="Go to Payment mock" Clicked="OnOpenPayment" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border StrokeThickness="1" Stroke="{DynamicResource Primary}"
+                    StrokeShape="RoundRectangle 12" Padding="14">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Ready for your SDK" Style="{StaticResource SubHeadline}" />
+                    <Label Text="Drop in your SDK and wire it to these entry points:" Style="{StaticResource Body}" />
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="• app start (OnAppearing)" />
+                        <Label Text="• user action (buttons above)" />
+                        <Label Text="• live data snapshot (device info block)" />
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Highlights" Style="{StaticResource SubHeadline}" />
+                <FlexLayout x:Name="FeatureLayout" Wrap="Wrap" AlignItems="Start" JustifyContent="Start">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Stroke="{DynamicResource Primary}" StrokeShape="RoundRectangle 8" Padding="8,6" Margin="0,0,8,8">
+                                <Label Text="{Binding}" />
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </FlexLayout>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,37 @@
+# Build results
+bin/
+obj/
+
+# VS/VSCode/JetBrains
+.vs/
+.vscode/
+*.user
+*.userprefs
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Mac
+.DS_Store
+
+# NuGet
+*.nupkg
+packages/
+*.snupkg
+
+# Logs
+*.log
+
+# Resizetizer cache
+*.lproj/
+*.cache/
+
+# Rider
+.idea/
+
+# Xamarin/MAUI artifacts
+*.apk
+*.aab
+*.app
+*.xcarchive
+

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HelloMaui.PaymentPage"
+             Title="Mock payment">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Mock card capture" Style="{StaticResource Headline}" />
+            <Label Text="No real card validation; shows how sensitive fields look."
+                   Style="{StaticResource Body}" />
+
+            <Entry x:Name="CardNameEntry" Placeholder="Name on card" />
+            <Entry x:Name="CardNumberEntry" Placeholder="Card number" Keyboard="Numeric" />
+
+            <HorizontalStackLayout Spacing="10">
+                <Entry x:Name="ExpiryEntry" Placeholder="MM/YY" Keyboard="Numeric" WidthRequest="100" />
+                <Entry x:Name="CvvEntry" Placeholder="CVV" Keyboard="Numeric" IsPassword="True" WidthRequest="100" />
+            </HorizontalStackLayout>
+
+            <Entry x:Name="ZipEntry" Placeholder="ZIP/Postal code" Keyboard="Numeric" />
+
+            <Button Text="Add card (simulated)" Clicked="OnAddCard" />
+
+            <Border Stroke="{StaticResource Primary}" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Preview (masked)" Style="{StaticResource SubHeadline}" />
+                    <Label x:Name="PreviewLabel" Text="No card captured yet" Style="{StaticResource Body}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HelloMaui.ActionsPage"
+             Title="Actions playground">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="Actions playground"
+                   Style="{StaticResource Headline}" />
+
+            <Label Text="Quick buttons to simulate SDK hooks and events."
+                   Style="{StaticResource Body}" />
+
+            <VerticalStackLayout Spacing="10">
+                <Button Text="Log simple event" Clicked="OnEventClicked" />
+                <Button Text="Fire success flow" Clicked="OnSuccessClicked" />
+                <Button Text="Fire warning flow" Clicked="OnWarningClicked" />
+                <Button Text="Fire error flow" Clicked="OnErrorClicked" />
+                <Button Text="Trigger timed operation" Clicked="OnTimedClicked" />
+                <Button Text="Trigger background sync" Clicked="OnSyncClicked" />
+                <Button Text="Open login mock" Clicked="OnOpenLogin" />
+                <Button Text="Open payment mock" Clicked="OnOpenPayment" />
+            </VerticalStackLayout>
+
+            <Border Stroke="{StaticResource Primary}" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Last action" Style="{StaticResource SubHeadline}" />
+                    <Label x:Name="LastActionLabel" Text="Waiting..." Style="{StaticResource Body}" />
+                </VerticalStackLayout>
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
