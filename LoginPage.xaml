@@ -6,30 +6,40 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="14">
-            <Label Text="Mock login" Style="{StaticResource Headline}" />
+            <Label Text="Mock Login" Style="{StaticResource Headline}" />
             <Label Text="Enter anything to simulate login. No real auth performed."
                    Style="{StaticResource Body}" />
 
-            <Entry x:Name="EmailEntry"
+            <Entry Text="{Binding Email}"
                    Placeholder="Email or username"
                    Keyboard="Email" />
 
-            <Entry x:Name="PasswordEntry"
+            <Entry Text="{Binding Password}"
                    Placeholder="Password"
                    IsPassword="True" />
 
-            <CheckBox x:Name="RememberCheck" />
-            <Label Text="Remember me" />
+            <HorizontalStackLayout Spacing="10">
+                <CheckBox IsChecked="{Binding RememberMe}" />
+                <Label Text="Remember me" VerticalOptions="Center" />
+            </HorizontalStackLayout>
 
             <HorizontalStackLayout Spacing="10">
-                <Button Text="Login success" Clicked="OnLoginSuccess" />
-                <Button Text="Login failure" Clicked="OnLoginFailure" />
+                <Button Text="Login Success"
+                        Command="{Binding LoginSuccessCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+                        HorizontalOptions="FillAndExpand" />
+                <Button Text="Login Failure"
+                        Command="{Binding LoginFailureCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}"
+                        HorizontalOptions="FillAndExpand" />
             </HorizontalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
 
             <Border Stroke="{StaticResource Primary}" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Last login attempt" Style="{StaticResource SubHeadline}" />
-                    <Label x:Name="StatusLabel" Text="Idle" Style="{StaticResource Body}" />
+                    <Label Text="{Binding LastAttemptStatus}" Style="{StaticResource Body}" />
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>

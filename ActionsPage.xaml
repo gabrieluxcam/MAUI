@@ -6,27 +6,51 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="14">
-            <Label Text="Actions playground"
+            <Label Text="Actions Playground"
                    Style="{StaticResource Headline}" />
 
             <Label Text="Quick buttons to simulate SDK hooks and events."
                    Style="{StaticResource Body}" />
 
             <VerticalStackLayout Spacing="10">
-                <Button Text="Log simple event" Clicked="OnEventClicked" />
-                <Button Text="Fire success flow" Clicked="OnSuccessClicked" />
-                <Button Text="Fire warning flow" Clicked="OnWarningClicked" />
-                <Button Text="Fire error flow" Clicked="OnErrorClicked" />
-                <Button Text="Trigger timed operation" Clicked="OnTimedClicked" />
-                <Button Text="Trigger background sync" Clicked="OnSyncClicked" />
-                <Button Text="Open login mock" Clicked="OnOpenLogin" />
-                <Button Text="Open payment mock" Clicked="OnOpenPayment" />
+                <Button Text="Log Simple Event"
+                        Command="{Binding LogEventCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                <Button Text="Fire Success Flow"
+                        Command="{Binding TriggerSuccessCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                <Button Text="Fire Warning Flow"
+                        Command="{Binding TriggerWarningCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                <Button Text="Fire Error Flow"
+                        Command="{Binding TriggerErrorCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                <Button Text="Trigger Timed Operation (3s)"
+                        Command="{Binding TriggerTimedCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                <Button Text="Trigger Background Sync"
+                        Command="{Binding TriggerSyncCommand}"
+                        IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
             </VerticalStackLayout>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+
+            <Border Stroke="{StaticResource Secondary}" StrokeThickness="2" StrokeShape="RoundRectangle 12" Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Navigation" Style="{StaticResource SubHeadline}" />
+                    <Button Text="Open Login Mock" Command="{Binding OpenLoginCommand}" />
+                    <Button Text="Open Payment Mock" Command="{Binding OpenPaymentCommand}" />
+                </VerticalStackLayout>
+            </Border>
 
             <Border Stroke="{StaticResource Primary}" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
                 <VerticalStackLayout Spacing="6">
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Events logged:" Style="{StaticResource SubHeadline}" VerticalOptions="Center" />
+                        <Label Text="{Binding EventCount}" FontAttributes="Bold" FontSize="20" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
                     <Label Text="Last action" Style="{StaticResource SubHeadline}" />
-                    <Label x:Name="LastActionLabel" Text="Waiting..." Style="{StaticResource Body}" />
+                    <Label Text="{Binding LastAction}" Style="{StaticResource Body}" LineBreakMode="WordWrap" />
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>

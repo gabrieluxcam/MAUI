@@ -1,33 +1,25 @@
+using HelloMaui.ViewModels;
+
 namespace HelloMaui;
 
 public partial class PaymentPage : ContentPage
 {
-	public PaymentPage()
+	public PaymentPage(PaymentViewModel viewModel)
 	{
 		InitializeComponent();
+		BindingContext = viewModel;
 	}
 
-	async void OnAddCard(object sender, EventArgs e)
+	protected override void OnAppearing()
 	{
-		var masked = MaskCard(CardNumberEntry.Text);
-		var exp = ExpiryEntry.Text ?? "--/--";
-		var name = string.IsNullOrWhiteSpace(CardNameEntry.Text) ? "Cardholder" : CardNameEntry.Text;
-
-		PreviewLabel.Text = $"{name} • {masked} • Exp {exp}";
-
-		await DisplayAlert("Card captured (simulated)", PreviewLabel.Text, "Close");
+		base.OnAppearing();
+		Services.UxCamService.TagScreen("Payment");
+		Services.UxCamService.BeginSensitiveMode();
 	}
 
-	string MaskCard(string? card)
+	protected override void OnDisappearing()
 	{
-		if (string.IsNullOrWhiteSpace(card))
-			return "•••• •••• •••• ••••";
-
-		var digits = new string(card.Where(char.IsDigit).ToArray());
-		if (digits.Length < 4)
-			return "•••• •••• •••• ••••";
-
-		var last4 = digits[^4..];
-		return $"•••• •••• •••• {last4}";
+		base.OnDisappearing();
+		Services.UxCamService.EndSensitiveMode();
 	}
 }

@@ -47,13 +47,15 @@
             <Border StrokeThickness="1" Stroke="{DynamicResource Primary}"
                     StrokeShape="RoundRectangle 12" Padding="14">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Showcase actions" Style="{StaticResource SubHeadline}" />
-                    <Button Text="Show welcome" Clicked="OnShowWelcome" />
+                    <Label Text="Theme and Interactions" Style="{StaticResource SubHeadline}" />
+                    <HorizontalStackLayout Spacing="10">
+                        <Label Text="Current theme:" VerticalOptions="Center" />
+                        <Label Text="{Binding CurrentTheme}" FontAttributes="Bold" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Button Text="Toggle Theme" Command="{Binding ToggleThemeCommand}" />
                     <Button Text="Simulate refresh" Clicked="OnRefresh" />
-                    <Button x:Name="CounterBtn"
-                            Text="Tap counter"
-                            SemanticProperties.Hint="Counts taps for a quick interaction sample"
-                            Clicked="OnCounterClicked" />
+                    <Button Text="{Binding StatusMessage, StringFormat='Counter: {0}'}"
+                            Command="{Binding IncrementCounterCommand}" />
                 </VerticalStackLayout>
             </Border>
 
@@ -61,9 +63,9 @@
                     StrokeShape="RoundRectangle 12" Padding="14">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="Navigation" Style="{StaticResource SubHeadline}" />
-                    <Button Text="Go to Actions playground" Clicked="OnOpenActions" />
-                    <Button Text="Go to Login mock" Clicked="OnOpenLogin" />
-                    <Button Text="Go to Payment mock" Clicked="OnOpenPayment" />
+                    <Button Text="Go to Login mock" Command="{Binding NavigateToLoginCommand}" />
+                    <Button Text="Go to Payment mock" Command="{Binding NavigateToPaymentCommand}" />
+                    <Button Text="Go to Actions playground" Command="{Binding NavigateToActionsCommand}" />
                 </VerticalStackLayout>
             </Border>
 

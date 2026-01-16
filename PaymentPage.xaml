@@ -6,27 +6,42 @@
 
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="14">
-            <Label Text="Mock card capture" Style="{StaticResource Headline}" />
+            <Label Text="Mock Card Capture" Style="{StaticResource Headline}" />
             <Label Text="No real card validation; shows how sensitive fields look."
                    Style="{StaticResource Body}" />
 
-            <Entry x:Name="CardNameEntry" Placeholder="Name on card" />
-            <Entry x:Name="CardNumberEntry" Placeholder="Card number" Keyboard="Numeric" />
+            <Entry Text="{Binding CardName}" Placeholder="Name on card" />
+            <Entry Text="{Binding CardNumber}" Placeholder="Card number" Keyboard="Numeric" />
 
             <HorizontalStackLayout Spacing="10">
-                <Entry x:Name="ExpiryEntry" Placeholder="MM/YY" Keyboard="Numeric" WidthRequest="100" />
-                <Entry x:Name="CvvEntry" Placeholder="CVV" Keyboard="Numeric" IsPassword="True" WidthRequest="100" />
+                <Entry Text="{Binding Expiry}" Placeholder="MM/YY" Keyboard="Numeric" WidthRequest="100" MaxLength="5" />
+                <Entry Text="{Binding Cvv}" Placeholder="CVV" Keyboard="Numeric" IsPassword="True" WidthRequest="100" MaxLength="4" />
             </HorizontalStackLayout>
 
-            <Entry x:Name="ZipEntry" Placeholder="ZIP/Postal code" Keyboard="Numeric" />
+            <Entry Text="{Binding Zip}" Placeholder="ZIP/Postal code" Keyboard="Numeric" />
 
-            <Button Text="Add card (simulated)" Clicked="OnAddCard" />
+            <Button Text="Add Card (Simulated)"
+                    Command="{Binding AddCardCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
 
             <Border Stroke="{StaticResource Primary}" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
                 <VerticalStackLayout Spacing="6">
                     <Label Text="Preview (masked)" Style="{StaticResource SubHeadline}" />
-                    <Label x:Name="PreviewLabel" Text="No card captured yet" Style="{StaticResource Body}" />
+                    <Label Text="{Binding PreviewText}" Style="{StaticResource Body}" LineBreakMode="WordWrap" />
                 </VerticalStackLayout>
+            </Border>
+
+            <Border Stroke="{Binding IsCardValid, Converter={StaticResource BoolToColorConverter}}"
+                    StrokeThickness="2" StrokeShape="RoundRectangle 12" Padding="12"
+                    IsVisible="{Binding CardNumber, Converter={StaticResource StringToBoolConverter}}">
+                <HorizontalStackLayout Spacing="10">
+                    <Label Text="{Binding IsCardValid, Converter={StaticResource BoolToValidationIconConverter}}"
+                           FontSize="20" VerticalOptions="Center" />
+                    <Label Text="{Binding IsCardValid, Converter={StaticResource BoolToValidationTextConverter}}"
+                           VerticalOptions="Center" />
+                </HorizontalStackLayout>
             </Border>
         </VerticalStackLayout>
     </ScrollView>
