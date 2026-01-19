@@ -45,7 +45,7 @@ public static class MauiProgram
 		// UXCam Configuration
 		UXCam.OptIntoSchematicRecordings();
 
-		var uxConfig = new UXCamConfiguration("YOUR_UXCAM_APP_KEY");
+		var uxConfig = new UXCamConfiguration("hyglikxvm5sozzv");
 		uxConfig.EnableAutomaticScreenNameTagging = false;
 		uxConfig.EnableCrashHandling = true;
 		uxConfig.EnableIntegrationLogging = true;

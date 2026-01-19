@@ -43,6 +43,38 @@
                 </VerticalStackLayout>
             </Border>
 
+            <Border Stroke="{StaticResource Tertiary}" StrokeThickness="2" StrokeShape="RoundRectangle 12" Padding="12">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="UXCam Exception Testing" Style="{StaticResource SubHeadline}" />
+                    <Label Text="Test handled exception reporting" FontSize="12" Opacity="0.7" />
+                    <Button Text="Test NullReferenceException"
+                            Command="{Binding TestNullReferenceCommand}"
+                            BackgroundColor="#E57373"
+                            TextColor="White"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                    <Button Text="Test InvalidOperationException"
+                            Command="{Binding TestInvalidOperationCommand}"
+                            BackgroundColor="#FF8A65"
+                            TextColor="White"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                    <Button Text="Test ArgumentException"
+                            Command="{Binding TestArgumentExceptionCommand}"
+                            BackgroundColor="#FFB74D"
+                            TextColor="White"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                    <Button Text="Test Network Exception"
+                            Command="{Binding TestNetworkExceptionCommand}"
+                            BackgroundColor="#4FC3F7"
+                            TextColor="White"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                    <Button Text="Test Custom Payment Exception"
+                            Command="{Binding TestCustomExceptionCommand}"
+                            BackgroundColor="#BA68C8"
+                            TextColor="White"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+                </VerticalStackLayout>
+            </Border>
+
             <Border Stroke="{StaticResource Primary}" StrokeThickness="1" StrokeShape="RoundRectangle 12" Padding="12">
                 <VerticalStackLayout Spacing="6">
                     <HorizontalStackLayout Spacing="10">

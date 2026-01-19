@@ -136,6 +136,118 @@ public partial class ActionsViewModel : BaseViewModel
         await Shell.Current.GoToAsync("//PaymentPage");
     }
 
+    [RelayCommand]
+    private async Task TestNullReferenceAsync()
+    {
+        await ExecuteActionAsync("Testing NullReferenceException", async () =>
+        {
+            try
+            {
+                string? nullString = null;
+                _ = nullString!.Length; // Force NullReferenceException
+            }
+            catch (Exception ex)
+            {
+                await ReportAndNotifyException(ex, "NullReference", "Simulated null object access");
+            }
+        });
+    }
+
+    [RelayCommand]
+    private async Task TestInvalidOperationAsync()
+    {
+        await ExecuteActionAsync("Testing InvalidOperationException", async () =>
+        {
+            try
+            {
+                var emptyList = new List<int>();
+                _ = emptyList.First(); // Throws InvalidOperationException
+            }
+            catch (Exception ex)
+            {
+                await ReportAndNotifyException(ex, "InvalidOperation", "Simulated empty sequence access");
+            }
+        });
+    }
+
+    [RelayCommand]
+    private async Task TestArgumentExceptionAsync()
+    {
+        await ExecuteActionAsync("Testing ArgumentException", async () =>
+        {
+            try
+            {
+                ValidateUserInput(""); // Will throw ArgumentException
+            }
+            catch (Exception ex)
+            {
+                await ReportAndNotifyException(ex, "ArgumentValidation", "Simulated invalid user input");
+            }
+        });
+    }
+
+    [RelayCommand]
+    private async Task TestNetworkExceptionAsync()
+    {
+        await ExecuteActionAsync("Testing Network Exception", async () =>
+        {
+            try
+            {
+                throw new HttpRequestException("Connection refused: Unable to reach api.example.com");
+            }
+            catch (Exception ex)
+            {
+                await ReportAndNotifyException(ex, "NetworkError", "Simulated API connection failure");
+            }
+        });
+    }
+
+    [RelayCommand]
+    private async Task TestCustomExceptionAsync()
+    {
+        await ExecuteActionAsync("Testing Custom Business Exception", async () =>
+        {
+            try
+            {
+                throw new PaymentProcessingException("Card declined", "CARD_DECLINED", 402);
+            }
+            catch (Exception ex)
+            {
+                await ReportAndNotifyException(ex, "PaymentError", "Simulated payment processing failure");
+            }
+        });
+    }
+
+    private static void ValidateUserInput(string input)
+    {
+        if (string.IsNullOrWhiteSpace(input))
+            throw new ArgumentException("Input cannot be empty", nameof(input));
+    }
+
+    private async Task ReportAndNotifyException(Exception ex, string category, string context)
+    {
+        var properties = new Dictionary<string, object?>
+        {
+            { "category", category },
+            { "context", context },
+            { "screen", "Actions" },
+            { "timestamp", DateTime.UtcNow.ToString("o") },
+            { "exception_type", ex.GetType().Name }
+        };
+
+        // Report the handled exception to UXCam
+        UxCamService.ReportException(ex, properties);
+
+        // Also log as an event for easier filtering in dashboard
+        UxCamService.LogEvent($"HandledException_{category}", properties);
+
+        // Show confirmation to user
+        await Shell.Current.DisplayAlert(
+            "Exception Reported",
+            $"Type: {ex.GetType().Name}\nMessage: {ex.Message}\n\nSent to UXCam with category: {category}",
+            "OK");
+    }
+
     private async Task ExecuteActionAsync(string actionName, Func<Task> action)
     {
         if (IsBusy) return;
